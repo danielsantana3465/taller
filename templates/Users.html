@@ -16,25 +16,7 @@
           </th>
     </tr>
   
-<!-- Modal insert -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        ...
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
-      </div>
-    </div>
-  </div>
-</div>
-  </thead>
+
   <tbody>
     {% for u in usuarios %}
     <tr>
@@ -47,40 +29,41 @@
          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="editar" title="editar"> 
               <i class="fa-solid fa-pen-to-square"></i>
             </button>
-
-            <div class="modal fade" id="modalEditar{{u[0]}}" tabindex="-1" aria-hidden="true">
-              <div class="modal-dialog">
-                <div class="modal-content">
-                  <form action="{{ url_for('uUsuario', id=u[0]) }}" method="post">
-                    <div class="modal-header">
-                      <h5 class="modal-title"><i class="fa-solid fa-user-pen"></i> Editar usuario #{{u[0]}}</h5>
-                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                    </div>
-                    <div class="modal-body">
-                      <div class="input-icon-group mb-2">
-                        <i class="fa-solid fa-user"></i>
-                        <input type="text" name="nombre" class="form-control" value="{{u[1]}}" required>
-                      </div>
-                      <div class="input-icon-group mb-2">
-                        <i class="fa-solid fa-envelope"></i>
-                        <input type="email" name="correo" class="form-control" value="{{u[2]}}" required>
-                      </div>
-                      <div class="input-icon-group">
-                        <i class="fa-solid fa-id-badge"></i>
-                        <select name="perfil" class="form-select">
-                          <option value="U" {% if u[4]=='U' %}selected{% endif %}>Usuario</option>
-                          <option value="A" {% if u[4]=='A' %}selected{% endif %}>Administrador</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="modal-footer">
-                      <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
-                      <button type="submit" class="btn btn-accent">Actualizar</button>
-                    </div>
-                  </form>
-                </div>
+     <!-- Modal insert -->
+     <div class="modal creado" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          
+            <form action="{{ url_for('uUsuario', id=u[0]) }}" method="post">
+              <div class="modal-header">
+                <h5 class="modal-title"><i class="fa-solid fa-user-pen"></i> Editar usuario #{{u[0]}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
               </div>
+              <div class="modal-body">
+                <div class="input-icon-group mb-2">
+                  <i class="fa-solid fa-user"></i>
+                  <input type="text" name="nombre" class="form-control" value="{{u[1]}}" required>
+                </div>
+                <div class="input-icon-group mb-2">
+                  <i class="fa-solid fa-envelope"></i>
+                  <input type="email" name="correo" class="form-control" value="{{u[2]}}" required>
+                </div>
+            <div class="input-icon-group">
+              <i class="fa-solid fa-id-badge"></i>
+              <select name="perfil" class="form-select">
+                <option value="U" {% if u[4]=='U' %}selected{% endif %}>Usuario</option>
+                <option value="A" {% if u[4]=='A' %}selected{% endif %}>Administrador</option>
+              </select>
             </div>
+          </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            <button type="button" class="btn btn-primary">Guarda cambios</button>
+          </div>
+        </div>
+      </div>
+            
           </td>
           <td>
             <!-- boton de eliminar registro-->
@@ -91,6 +74,9 @@
             </form>
           </td>
         </tr>
+   
+</div>
+  </thead>
         {% endfor %}
       </tbody>
     </table>
