@@ -34,7 +34,6 @@ def signup():
         regUsuario.execute("INSERT INTO usuario (nombre,correo,clave) VALUES (%s, %s, %s)", (nombre,correo,claveCifrada))
         db.connection.commit()
         regUsuario.close()
-        
         try:
             correo_bienvenida(correo, nombre)
         except Exception as e:
@@ -91,15 +90,21 @@ def signout():
 
 @tallerApp.route('/home_admin', methods=['GET', 'POST'])
 def home_admin():
-    return render_template('admin.html')
+        if current_user.perfil == 'A':
+            return render_template('admin.html')
+        else:
+                flash('No tiene permisos para acceder a esta página')
+                return redirect(url_for('home'))
+    
 
 @tallerApp.route('/home_user', methods=['GET', 'POST'])
 def home_user():
     selServicio = db.connection.cursor()
-    selServicio.execute("SELECT * FROM servicio") 
-    s=selServicio.fetchall()
+    selServicio.execute("SELECT * FROM servicio")
+    p = selServicio.fetchall()
     selServicio.close()
-    return render_template('user.html', servicios=s)
+    return render_template('user.html', servicios=p)
+
 
 @tallerApp.route('/sUsuario', methods=['GET', 'POST'])
 @login_required
@@ -124,7 +129,7 @@ def iUsuario():
             perfil = request.form['perfil']
             claveCifrada = generate_password_hash(clave)
             regUsuario = db.connection.cursor()
-            regUsuario.execute("INSERT INTO usuario (nombre, correo, clave, perfil) VALUES (%s,%s,%s,%s)", (nombre, correo, claveCifrada))
+            regUsuario.execute("INSERT INTO usuario (nombre, correo, clave, perfil) VALUES (%s,%s,%s,%s)", (nombre, correo, claveCifrada, perfil))
             db.connection.commit()
             regUsuario.close()
             flash('Usuario registrado correctamente')
@@ -167,7 +172,51 @@ def dUsuario(id):
         else:
              return redirect(url_for('home'))
 
+@tallerApp.route('/sServicios')
+def sServicio():
+    selServicio = db.connection.cursor()
+    selServicio.execute("SELECT * FROM servicio") 
+    s=selServicio.fetchall()
+    selServicio.close()
+    return render_template('servicio.html', servicios=s)
 
+
+@tallerApp.route('/iServicio', methods=['GET', 'POST'])
+@login_required
+def iServicio():
+    if request.method == 'POST' and current_user.perfil == 'A':
+        nombre = request.form['nombre']
+        categoria = request.form['categoria']
+        descripcion = request.form['descripcion']
+        precio_base = request.form['precio_base']
+        imagen = request.form['imagen']
+        regServicio = db.connection.cursor()
+        regServicio.execute(
+            "INSERT INTO servicio (nombre, categoria, descripcion, precio_base, imagen) VALUES (%s,%s,%s,%s,%s)",
+            (nombre, categoria, descripcion, precio_base, imagen)
+        )
+        db.connection.commit()
+        regServicio.close()
+        flash('Servicio registrado correctamente')
+        return redirect(url_for('sServicio'))
+    else:
+        return redirect(url_for('home'))
+
+
+@tallerApp.route('/dServicio/<int:id>', methods=['GET', 'POST'])
+@login_required
+def dServicio(id):
+    if request.method == 'POST' and current_user.perfil == 'A':
+        delServicio = db.connection.cursor()
+        delServicio.execute("DELETE FROM servicio WHERE id_servicio=%s", (id,))
+        db.connection.commit()
+        delServicio.close()
+        flash('Servicio correctamente eliminado')
+        return redirect(url_for('sServicio'))
+    else:
+        return redirect(url_for('home'))
+
+    
 def correo_bienvenida(correo, nombre):
 
     nombre_html = escape(nombre)

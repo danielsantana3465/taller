@@ -1,6 +1,24 @@
 {% extends "layout.html" %} {% block titulo %}Santana's Upholstery — Tapicería automotriz {%endblock%} {% block contenido %}
 
 <div class="container">
+<<<<<<< HEAD
+ <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for s in servicios %}
+  <div class="col">
+    <div class="card">
+      <img src="/static/img/{{ s[5] }}" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">{{s[1]}}</h5>
+        <p class="card-text">{{s[3]}}</p>
+        <h3>${{ "%.2f" | format(s[4])}}</h3>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+ </div>
+</div>
+
+=======
    <div class="row row-cols-1 row-cols-md-3 g-4">
   <div class="col">
     <div class="card">
@@ -40,6 +58,7 @@
   </div>
 </div>
 </div>
+>>>>>>> 05dc54fa4b6b2fe07a3553bb4f67d23c6e964856
 
     <!-- =================== HERO =================== -->
     <section class="hero" id="inicio">
