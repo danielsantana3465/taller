@@ -1,6 +1,24 @@
 {% extends "layout.html" %} {% block titulo %}Santana's Upholstery — Tapicería automotriz {%endblock%} {% block contenido %}
 
-    <!-- =================== HERO =================== -->
+  
+<div class="container">
+ <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for s in servicios %}
+  <div class="col">
+    <div class="card">
+      <img src="/static/img/{{ s[5] }}" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">{{s[1]}}</h5>
+        <p class="card-text">{{s[3]}}</p>
+        <h3>${{ "%.2f" | format(s[4])}}</h3>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+ </div>
+</div>
+
+<!-- =================== HERO =================== -->
     <section class="hero" id="inicio">
         <div class="hero__bg" aria-hidden="true">
             <img class="hero__bg-img" src="https://picsum.photos/seed/santanas-hero/1600/1000" alt="" loading="eager">
